@@ -1,4 +1,5 @@
 # Lista de metas
+[Ver aplicación en vivo](https://dimarxszz.github.io/lista-de-metas/)
 
 Una aplicación para gestionar metas con prioridades
 

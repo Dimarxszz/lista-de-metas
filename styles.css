@@ -1,0 +1,232 @@
+/**===================================== Base =====================================*/
+/*?===================================== Reset =====================================*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f4f4f4;
+    font-family: sans-serif;
+}
+
+button {
+    box-sizing: border-box;
+    background-color: rgb(86, 128, 228);
+    border-color: rgb(51, 101, 218);
+    border-radius: 999px;
+    border-style: solid;
+    border-width: 2px;
+    color: white;
+    cursor: pointer;
+    padding: 8px 16px;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    background-color: rgb(45, 99, 225);
+}
+
+/**========================= Layout (Esqueleto o base del diseño) ===========================*/
+#pantalla {
+    margin: 10px;
+}
+
+#buttons {
+    display: flex;
+    flex-direction: column;
+    font-family: inherit;
+    max-width: 300px;
+    gap: 10px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/**===================================== Módulos =====================================*/
+/*?===================================== Meta =====================================*/
+.meta {
+    background-color: white;
+    border-radius: 10px;
+    border-style: solid;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 8px 0;
+    padding: 6px;
+    cursor: pointer;
+    border-width: 2px;
+}
+
+.meta-textGoal {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.meta-buttons{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.meta-buttonDelete,
+.meta-buttonEdit {
+    background: transparent;
+    border: none;
+    color: red;
+    font-size: 18px;
+    padding: 0 8px;
+    transition: color 0.2s;
+}
+
+.meta-buttonEdit:hover,
+.meta-buttonDelete:hover {
+    color: rgb(185, 31, 31);
+    background-color: transparent;
+}
+
+.meta-prioridad-1 .meta-buttonEdit,
+.meta-prioridad-1 .meta-buttonDelete {
+    background: transparent;
+    border: none;
+    color: black;
+    font-size: 18px;
+    padding: 0 8px;
+    transition: color 0.2s;
+}
+
+.meta-prioridad-1 .meta-buttonDelete:hover,
+.meta-prioridad-1 .meta-buttonEdit:hover {
+    color: rgb(84, 79, 79);
+}
+
+.meta-prioridad-1 {
+    background-color: red;
+    color: black;
+    font-weight: bold;
+    border-color: rgb(193, 38, 38);
+}
+
+.meta-prioridad-2 {
+    background-color: orange;
+    border-color: rgb(221, 153, 28);
+}
+
+.meta-prioridad-3 {
+    background-color: yellow;
+    border-color: rgb(214, 214, 28);
+}
+/*?===================================== Crear Meta =====================================*/
+
+.crearMeta {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+}
+
+.crearMeta-btnAdd{
+    border-radius: 7px;
+    flex: 1;
+    min-width: 0;
+}
+
+.crearMeta-input,
+.crearMeta-select {
+    flex: 2;
+    min-width: 0;
+    border-radius: 7px;
+    border-style: solid;
+    border-width: 1px;
+}
+
+/*?===================================== Contador =====================================*/
+.contador {
+    padding: 5px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    font-family: inherit;
+    font-weight: bold;
+    gap: 10px;
+    width: 100%;
+}
+
+/*?===================================== Diálogos =====================================*/
+.formDialog {
+    display: flex;
+    flex: auto;
+    gap: 7px;
+    flex-direction: column;
+    color: white;
+    text-align: center;
+    min-width: 0;
+}
+
+.dialogoEditarMeta-input {
+    border-style: solid;
+    border-color: rgb(35, 77, 174);
+    border-width: 1px;
+    border-radius: 10px;
+    padding: 8px;
+    width: 100%;
+}
+
+.dialogo[open] {
+    display: flex;
+    box-sizing: border-box;
+    border-style: solid;
+    background-color: rgb(86, 128, 228);
+    border-color: rgb(61, 113, 234);
+    border-width: 2px;
+    border-radius: 20px;
+    margin: auto;
+    max-width: 400px;
+    padding: 10px;
+}
+
+.buttonsDialog {
+    display: flex;
+    gap: 7px;
+    width: 100%;
+}
+
+.buttonsDialog-button{
+    box-sizing: border-box;
+    background-color: #f4f4f4;
+    border-color: #d5d4d4;
+    border-radius: 999px;
+    border-style: solid;
+    border-width: 2px;
+    color: rgb(86, 128, 228);
+    cursor: pointer;
+    padding: 8px 16px;
+    transition: background-color 0.2s;
+    width: 100%;
+}
+
+.buttonsDialog-button:hover {
+    color: rgb(35, 77, 174);
+    border-color: rgb(35, 77, 174);
+    background-color: rgb(212, 217, 228);
+}
+
+.dialogo::backdrop{
+    backdrop-filter: blur(3px);
+    background-color: rgb(0 0 0 / 0.4);
+}
+
+/*?===================================== Lista =====================================*/
+.lista {
+    list-style: none;
+    padding: 0;
+}
+
+/**==================== Estados (Cambios dinámicos en la UI) =====================*/
+
+.is-completada {
+    opacity: 0.5;
+    text-decoration: line-through;
+}
+
+/**======================================== Temas ========================================*/

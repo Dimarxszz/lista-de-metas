@@ -42,15 +42,18 @@ function revisarMetas() {
         buttonDelete.textContent = "x";
         buttonDelete.classList.add("meta-buttonDelete");
         buttonDelete.dataset.id = i.id;
-        buttonDelete.title = "Eliminar"
+        buttonDelete.title = "Eliminar";
+        buttonDelete.setAttribute("aria-label", "Eliminar meta");
 
         buttonEdit.textContent = "\u270F";
         buttonEdit.classList.add("meta-buttonEdit");
         buttonEdit.dataset.id = i.id;
-        buttonEdit.title = "Editar"
+        buttonEdit.title = "Editar";
+        buttonEdit.setAttribute("aria-label", "Editar meta");
 
         text.textContent = i.nombre;
         li.classList.add("meta");
+        li.setAttribute("tabindex", "0");
         li.dataset.id = i.id;
 
         li.appendChild(text);
@@ -61,7 +64,7 @@ function revisarMetas() {
         li.classList.add(`meta-prioridad-${i.prioridad}`);
         if (i.completada) {
             li.classList.add("is-completada");
-        };
+        }
         miCajaListas.appendChild(li);
     })
 }
@@ -82,13 +85,12 @@ function agregarMeta() {
         completada: false
     } //Se deja prioridad que significa "clave prioridad, valor la variable prioridad"
 
-
     metasWeb.push(nuevaMeta);
     input.value = "";
     select.value = "1";
-    revisarMetas();
 
     localStorage.setItem("metas", JSON.stringify(metasWeb));
+    revisarMetas();
 }
 
 function teclaPresionada(evento) {
@@ -163,6 +165,16 @@ const pressEnter = document.getElementById("inputMeta");
 pressEnter.addEventListener("keydown", teclaPresionada);
 
 const miCaja = document.getElementById("lista");
+miCaja.addEventListener("keydown", (evento) => {
+    if (evento.key === "Enter" || evento.key === " ") {
+        const li = evento.target.closest("li");
+        if (li) {
+            evento.preventDefault();
+            alternarCompletada(li.dataset.id);
+        }
+    }
+});
+
 miCaja.addEventListener("click", (evento) => {
     const botonBorrar = evento.target.closest(".meta-buttonDelete");
     const botonEditar = evento.target.closest(".meta-buttonEdit");
@@ -183,11 +195,11 @@ miCaja.addEventListener("click", (evento) => {
     else return;
 })
 
-const dialogoVacio = document.getElementById("empty");
+const dialogoVacio = document.getElementById("dialogoVacio");
 const textDialogEmpty = document.getElementById("textoDialogoVacio");
 
 const dialogoEditar = document.getElementById("dialogoEditarMeta");
-let inputEditarMeta = document.getElementById("inputEditarMeta");
+const inputEditarMeta = document.getElementById("inputEditarMeta");
 dialogoEditar.addEventListener("close", () => {
     const textoDialog = inputEditarMeta.value;
     if (dialogoEditar.returnValue === "guardar") {
@@ -223,4 +235,4 @@ dialogoEliminar.addEventListener("close", () => {
     }
 })
 
-revisarMetas()
+revisarMetas();

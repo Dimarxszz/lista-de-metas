@@ -1,6 +1,4 @@
 # Lista de metas
-[Ver aplicación en vivo](https://dimarxszz.github.io/lista-de-metas/)
-
 Una aplicación para gestionar metas con prioridades
 
 ## Características
@@ -8,7 +6,18 @@ Una aplicación para gestionar metas con prioridades
 - Marcar metas como completadas
 - Editar o eliminar metas individuales
 - Eliminar todas las metas o todas las metas completadas
-- Los datos se guardan localmente en el navegador
+- Los datos se guardan en SQLite
+- Ordenar por prioridad
+- No necesita instalar dependencias
 
 ## Tecnología
-- HTML5, CSS3 y Javascript (Vanilla)
+- HTML5, CSS3, Javascript (Vanilla), Python3 y SQLite3
+
+## ¿Cómo ejecutar?
+- En terminal ejecutar archivo "servidor.py" con comando: "py servidor.py"
+- [Enlace página principal](http://localhost:8000/)
+- Principales endpoints:
+    - [Lista de metas](http://localhost:8000/metas)
+    - [Contador de metas](http://localhost:8000/contador)
+    - [Metas completadas](http://localhost:8000/completadas)
+    - [Metas por prioridad](http://localhost:8000/metas/prioridad)

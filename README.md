@@ -14,7 +14,7 @@ Una aplicación para gestionar metas con prioridades
 - HTML5, CSS3, Javascript (Vanilla), Python3 y SQLite3
 
 ## ¿Cómo ejecutar?
-- En terminal ejecutar archivo "servidor.py" con comando: "py servidor.py"
+- En terminal ejecutar archivo `servidor.py` con comando: `py backend/servidor.py`
 - [Enlace página principal](http://localhost:8000/)
 - Principales endpoints:
     - [Lista de metas](http://localhost:8000/metas)

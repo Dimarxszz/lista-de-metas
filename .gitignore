@@ -1,5 +1,9 @@
-tempCodeRunnerFile.js
 prueba_db.py
 metas.db
-metas.json
 __pycache__
+.github
+AGENTS.md
+PROGRESS.md
+PROJECT.md
+.agents
+skills-lock.json

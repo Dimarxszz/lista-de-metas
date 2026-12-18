@@ -12,15 +12,18 @@ body {
 }
 
 button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     box-sizing: border-box;
-    background-color: rgb(86, 128, 228);
+    background-color: rgb(111, 149, 239);
     border-color: rgb(51, 101, 218);
     border-radius: 999px;
     border-style: solid;
     border-width: 2px;
     color: white;
     cursor: pointer;
-    padding: 8px 16px;
+    padding: 2px 8px;
     transition: background-color 0.2s;
 }
 
@@ -30,20 +33,45 @@ button:hover {
 
 /**========================= Layout (Esqueleto o base del diseño) ===========================*/
 #pantalla {
-    margin: 10px;
+    margin: 0 10px;
+
 }
 
 #buttons {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     font-family: inherit;
-    max-width: 300px;
     gap: 10px;
-    margin: 0 auto;
-    width: 100%;
 }
 
 /**===================================== Módulos =====================================*/
+/*?===================================== Topbar =====================================*/
+.topbar {
+    display: flex;
+    box-sizing: border-box;
+    justify-content: space-between;
+    align-items: center;
+    margin: 10px 10px;
+}
+
+/*?===================================== Iconos =====================================*/
+.icon {
+    display: inline-flex;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round; /*Redondea extremos*/
+    stroke-linejoin: round; /*Redondea esquinas*/
+    transition: background-color 0.2s;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.icon:hover {
+    color: rgba(255, 255, 255, 0.78);
+}
+
 /*?===================================== Meta =====================================*/
 .meta {
     background-color: white;
@@ -64,7 +92,7 @@ button:hover {
     text-overflow: ellipsis;
 }
 
-.meta-buttons{
+.meta-buttons {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -72,18 +100,25 @@ button:hover {
 
 .meta-buttonDelete,
 .meta-buttonEdit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     background: transparent;
     border: none;
     color: red;
     font-size: 18px;
     padding: 0 8px;
-    transition: color 0.2s;
 }
 
 .meta-buttonEdit:hover,
 .meta-buttonDelete:hover {
+    background: transparent;
+}
+
+.icon-deleteGoal:hover,
+.icon-editGoal:hover {
     color: rgb(185, 31, 31);
-    background-color: transparent;
+
 }
 
 .meta-prioridad-1 .meta-buttonEdit,
@@ -91,13 +126,25 @@ button:hover {
     background: transparent;
     border: none;
     color: black;
-    font-size: 18px;
-    padding: 0 8px;
-    transition: color 0.2s;
 }
 
-.meta-prioridad-1 .meta-buttonDelete:hover,
-.meta-prioridad-1 .meta-buttonEdit:hover {
+.icon-deleteGoal,
+.icon-editGoal {
+    transition: color 0.2s;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.icon-deleteGoal {
+    transform: scale(1.4);
+}
+
+.icon-editGoal {
+    transform: scale(.89);
+}
+
+.meta-prioridad-1 .icon-deleteGoal:hover,
+.meta-prioridad-1 .icon-editGoal:hover {
     color: rgb(84, 79, 79);
 }
 
@@ -117,6 +164,7 @@ button:hover {
     background-color: yellow;
     border-color: rgb(214, 214, 28);
 }
+
 /*?===================================== Crear Meta =====================================*/
 
 .crearMeta {
@@ -125,7 +173,7 @@ button:hover {
     width: 100%;
 }
 
-.crearMeta-btnAdd{
+.crearMeta-btnAdd {
     border-radius: 7px;
     flex: 1;
     min-width: 0;
@@ -142,9 +190,8 @@ button:hover {
 
 /*?===================================== Contador =====================================*/
 .contador {
-    padding: 5px;
-    box-sizing: border-box;
     display: flex;
+    box-sizing: border-box;
     flex-direction: column;
     font-family: inherit;
     font-weight: bold;
@@ -163,8 +210,8 @@ button:hover {
     min-width: 0;
 }
 
-.dialogoEditarMeta-input,
-.dialogoEditarMeta-select {
+.dialogoMeta-input,
+.dialogoMeta-select {
     border-style: solid;
     border-color: rgb(35, 77, 174);
     border-width: 1px;
@@ -192,7 +239,7 @@ button:hover {
     width: 100%;
 }
 
-.buttonsDialog-button{
+.buttonsDialog-button {
     box-sizing: border-box;
     background-color: #f4f4f4;
     border-color: #d5d4d4;
@@ -212,7 +259,7 @@ button:hover {
     background-color: rgb(212, 217, 228);
 }
 
-.dialogo::backdrop{
+.dialogo::backdrop {
     backdrop-filter: blur(3px);
     background-color: rgb(0 0 0 / 0.4);
 }
@@ -228,6 +275,10 @@ button:hover {
 .is-completada {
     opacity: 0.5;
     text-decoration: line-through;
+}
+
+.is-ordenar-activo{
+    color: rgb(21, 66, 170);
 }
 
 /**======================================== Temas ========================================*/

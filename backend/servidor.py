@@ -1,45 +1,38 @@
 import sqlite3, json
-from http.server import HTTPServer, BaseHTTPRequestHandler, SimpleHTTPRequestHandler
+from http.server import HTTPServer, SimpleHTTPRequestHandler
 
-conexion = sqlite3.connect("metas.db")
-conexion.execute("CREATE TABLE IF NOT EXISTS metas (nombre TEXT, prioridad INTEGER, completada INTEGER DEFAULT 0)")
+conexion = sqlite3.connect("data/metas.db")
+conexion.execute(
+    "CREATE TABLE IF NOT EXISTS metas (nombre TEXT, prioridad INTEGER, completada INTEGER DEFAULT 0)"
+)
 conexion.commit()
 
 # * Funciones SQL (BD)
 
 
-def mostrar_datos():
-    lista = conexion.execute("SELECT rowid, * FROM metas").fetchall()
+def mostrar_lista(query):
+    lista = conexion.execute(query).fetchall()
     objetos = []
     for i in lista:
         objetos.append(
             {"id": i[0], "nombre": i[1], "prioridad": i[2], "completada": i[3]}
         )
     return objetos
+
+
+def mostrar_datos():
+    query = "SELECT rowid, * FROM metas"
+    return mostrar_lista(query)
 
 
 def mostrar_completadas():
-    lista = conexion.execute(
-        "SELECT rowid, * FROM metas WHERE completada = 1"
-    ).fetchall()
-    objetos = []
-    for i in lista:
-        objetos.append(
-            {"id": i[0], "nombre": i[1], "prioridad": i[2], "completada": i[3]}
-        )
-    return objetos
+    query = "SELECT rowid, * FROM metas WHERE completada = 1"
+    return mostrar_lista(query)
 
 
 def mostrar_datos_ordenados_prioridad():
-    lista = conexion.execute(
-        "SELECT rowid, * FROM metas ORDER BY prioridad"
-    ).fetchall()
-    objetos = []
-    for i in lista:
-        objetos.append(
-            {"id": i[0], "nombre": i[1], "prioridad": i[2], "completada": i[3]}
-        )
-    return objetos
+    query = "SELECT rowid, * FROM metas ORDER BY prioridad"
+    return mostrar_lista(query)
 
 
 def agregar_meta(nombre, prioridad):
@@ -85,6 +78,12 @@ class Manejador(SimpleHTTPRequestHandler):
         self.wfile.write(json.dumps(datos).encode())  # Objeto Python -> texto JSON
 
     def do_GET(self):
+        rutas_permitidas = {
+            "/frontend/",
+            "/frontend/index.html",
+            "/frontend/app.js",
+            "/frontend/styles.css",
+        }
         if self.path == "/metas":
             self.responder_json(mostrar_datos())
         elif self.path == "/contador":
@@ -94,7 +93,15 @@ class Manejador(SimpleHTTPRequestHandler):
         elif self.path == "/metas/prioridad":
             self.responder_json(mostrar_datos_ordenados_prioridad())
         else:
-            super().do_GET()
+            if self.path == "/":
+                self.send_response(302)
+                self.send_header("Location", "/frontend/")
+                self.end_headers()
+                return
+            elif self.path in rutas_permitidas:
+                super().do_GET()
+            else:
+                self.send_error(404)
 
     def do_POST(self):
         if self.path == "/metas":

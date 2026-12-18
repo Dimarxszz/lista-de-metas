@@ -3,7 +3,7 @@
 let metasWeb = [];
 let rutaActual = "/metas";
 
-const filtro = document.querySelector(".filtro-button");
+const ordenar = document.querySelector(".ordenar-button");
 
 const ruta = localStorage.getItem("rutaActual");
 if (ruta !== null) {
@@ -42,17 +42,38 @@ function revisarMetas() {
 
         text.classList.add("meta-textGoal");
 
-        buttonDelete.textContent = "x";
-        buttonDelete.classList.add("meta-buttonDelete");
-        buttonDelete.dataset.id = i.id; //Se escribe el id en el botón
-        buttonDelete.title = "Eliminar";
+        const svgNS = "http://www.w3.org/2000/svg";
+        const iconDelete = document.createElementNS(svgNS, "svg");
+        iconDelete.setAttribute("class", "icon");
+        iconDelete.classList.add("icon-deleteGoal");
+        iconDelete.setAttribute("viewBox", "0 0 24 24");
+        const pathDelete1 = document.createElementNS(svgNS, "path");
+        const pathDelete2 = document.createElementNS(svgNS, "path");
+        pathDelete1.setAttribute("d", "m15 9-6 6");
+        pathDelete2.setAttribute("d", "m9 9 6 6");
+        buttonDelete.replaceChildren(iconDelete);
+        iconDelete.replaceChildren(pathDelete1, pathDelete2);
+        buttonDelete.title = "Eliminar Meta";
         buttonDelete.setAttribute("aria-label", "Eliminar meta");
+        buttonDelete.classList.add("meta-buttonDelete");
 
-        buttonEdit.textContent = "\u270F";
-        buttonEdit.classList.add("meta-buttonEdit");
-        buttonEdit.dataset.id = i.id;
+        buttonDelete.dataset.id = i.id; //Se escribe el id en el botón
+
+        const iconEdit = document.createElementNS(svgNS, "svg");
+        iconEdit.setAttribute("class", "icon");
+        iconEdit.classList.add("icon-editGoal");
+        iconEdit.setAttribute("viewBox", "0 0 24 24");
+        const pathEdit1 = document.createElementNS(svgNS, "path");
+        const pathEdit2 = document.createElementNS(svgNS, "path");
+        pathEdit1.setAttribute("d", "M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z");
+        pathEdit2.setAttribute("d", "m15 5 4 4");
+        buttonEdit.replaceChildren(iconEdit);
+        iconEdit.replaceChildren(pathEdit1, pathEdit2);
         buttonEdit.title = "Editar";
         buttonEdit.setAttribute("aria-label", "Editar meta");
+        buttonEdit.classList.add("meta-buttonEdit");
+
+        buttonEdit.dataset.id = i.id;
 
         text.textContent = i.nombre;
         li.classList.add("meta");
@@ -81,32 +102,33 @@ function cargarMetas(ruta = rutaActual) {
         });
 }
 
-function pintarFiltro() {
+function pintarOrdenar() {
     if (rutaActual === "/metas") {
-        filtro.textContent = "Inactivo";
+        ordenar.classList.remove("is-ordenar-activo")
+        ordenar.title = "Ordenar Inactivo"
     }
     else {
-        filtro.textContent = "Activo";
+        ordenar.classList.add("is-ordenar-activo")
+        ordenar.title = "Ordenar Activo"
+
     }
+
 }
 
 function agregarMeta() {
 
-    const select = document.getElementById("selectPrioridad");
-    const prioridad = Number(select.value);
-
-    const input = document.getElementById("inputMeta");
-    const texto = input.value;
-    if (texto.trim() === "") return;
-
-    fetch("/metas", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ nombre: texto, prioridad }) }).then(() => cargarMetas())
-
-    input.value = "";
-    select.value = "1";
+    inputMeta.value = "";
+    metaSelect.value = "1";
+    buttonMeta.textContent = "Crear";
+    dialogoMeta.dataset.modo = "crearMeta";
+    dialogoMeta.returnValue = "cancelar";
+    inputMeta.placeholder = "Nueva meta...";
+    dialogoMeta.showModal();
 }
 
 function teclaPresionada(evento) {
-    if (evento.key === "Enter") agregarMeta();
+    if (evento.key === "Enter")
+        dialogoMeta.returnValue = "guardar";
 }
 
 function vaciarMetas() {
@@ -142,11 +164,13 @@ function editarMeta(id) {
     const meta = metasWeb.find((m) => m.id === id);
 
     if (!meta) return; //Cortafuegos por si no hay meta
-    inputEditarMeta.value = meta.nombre;
-    dialogoEditarMetaSelect.value = meta.prioridad
-    dialogoEditar.dataset.id = id;
-    dialogoEditar.returnValue = "cancelar";
-    dialogoEditar.showModal();
+    inputMeta.value = meta.nombre;
+    metaSelect.value = meta.prioridad;
+    buttonMeta.textContent = "Guardar";
+    dialogoMeta.dataset.id = id;
+    dialogoMeta.dataset.modo = "editarMeta";
+    dialogoMeta.returnValue = "cancelar";
+    dialogoMeta.showModal();
 }
 
 function borrarCompletadas() {
@@ -163,7 +187,7 @@ function borrarCompletadas() {
     }
 }
 
-const buttonAdd = document.getElementById("btnAdd");
+const buttonAdd = document.getElementById("btnNuevaMeta");
 buttonAdd.addEventListener("click", agregarMeta);
 
 const buttonDeleteAll = document.getElementById("btnDeleteAll");
@@ -209,20 +233,33 @@ miCaja.addEventListener("click", (evento) => {
 const dialogoVacio = document.getElementById("dialogoVacio");
 const textDialogEmpty = document.getElementById("textoDialogoVacio");
 
-const dialogoEditar = document.getElementById("dialogoEditarMeta");
-const inputEditarMeta = document.getElementById("inputEditarMeta");
-const dialogoEditarMetaSelect = document.querySelector(".dialogoEditarMeta-select");
-dialogoEditar.addEventListener("close", () => {
-    const textoDialog = inputEditarMeta.value;
-    const opcionSelect = dialogoEditarMetaSelect.value;
-    if (dialogoEditar.returnValue === "guardar") {
-        if (textoDialog.trim() !== "") {
-            const id = Number(dialogoEditar.dataset.id);
-            const meta = metasWeb.find((m) => m.id === id);
-            if (!meta) return;
-            meta.nombre = textoDialog;
-            meta.prioridad = opcionSelect;
-            fetch(`/metas/${id}`, { method: "PUT", body: JSON.stringify({ nombre: textoDialog, prioridad: opcionSelect }) }).then(() => cargarMetas())
+const buttonMeta = document.getElementById("buttonMeta");
+
+const dialogoMeta = document.getElementById("dialogoMeta");
+const inputMeta = document.getElementById("inputMeta");
+const metaSelect = document.getElementById("selectMeta");
+dialogoMeta.addEventListener("close", () => {
+    if (dialogoMeta.dataset.modo === "crearMeta") {
+        const texto = inputMeta.value;
+        const prioridad = Number(metaSelect.value);
+        if (dialogoMeta.returnValue === "guardar") {
+            if (texto.trim() !== "") {
+                fetch("/metas", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ nombre: texto, prioridad }) }).then(() => cargarMetas()
+                )
+            }
+        }
+    }
+    else if (dialogoMeta.dataset.modo === "editarMeta") {
+        const texto = inputMeta.value;
+        const prioridad = Number(metaSelect.value);
+        if (dialogoMeta.returnValue === "guardar") {
+            if (texto.trim() !== "") {
+                const id = Number(dialogoMeta.dataset.id);
+                const meta = metasWeb.find((m) => m.id === id);
+                if (!meta) return;
+                fetch(`/metas/${id}`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ nombre: texto, prioridad }) }).then(() => cargarMetas()
+                )
+            }
         }
     }
 })
@@ -244,7 +281,7 @@ dialogoEliminar.addEventListener("close", () => {
     }
 })
 
-filtro.addEventListener("click", () => {
+ordenar.addEventListener("click", () => {
     if (rutaActual === "/metas") {
         rutaActual = "/metas/prioridad";
     }
@@ -252,9 +289,9 @@ filtro.addEventListener("click", () => {
         rutaActual = "/metas";
     }
     localStorage.setItem("rutaActual", rutaActual);
-    pintarFiltro();
+    pintarOrdenar();
     cargarMetas();
 
 })
-pintarFiltro()
+pintarOrdenar()
 cargarMetas();
